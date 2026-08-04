@@ -1326,6 +1326,19 @@ textarea.input { resize: vertical; min-height: 108px; }
   transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
 }
 .form-status.is-visible { opacity: 1; transform: none; }
+.form-status.is-error { color: var(--danger); }
+
+/* In-flight: the button stops inviting a second press */
+.btn-submit:disabled { cursor: wait; opacity: 0.7; }
+
+/* Honeypot — off-screen for bots to find, gone for everyone else */
+.botcheck {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 
 @media (hover: hover) and (pointer: fine) {
   .intent-option span:hover { border-color: rgba(52, 211, 153, 0.5); color: var(--txt); }

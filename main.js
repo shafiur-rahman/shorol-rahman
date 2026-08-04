@@ -2,14 +2,22 @@
   'use strict';
 
   /* ------------------------------------------------------------------
-     CONTACT SETTINGS — edit these two lines and the form is live.
+     CONTACT SETTINGS — edit these lines and the form is live.
 
-     whatsapp: your number in international format, digits only, no "+".
-               Bangladesh example: '8801712345678'
-               Leave it empty ('') and the form falls back to email.
-     email:    where enquiries should land.
+     accessKey: Web3Forms key. Get one free at https://web3forms.com —
+                type in the inbox address you want enquiries to land in and
+                the key arrives by mail. No account, no dashboard.
+                With a key set, pressing the button SENDS the message
+                straight to that inbox. Nothing opens, nothing redirects.
+     whatsapp:  your number in international format, digits only, no "+".
+                Bangladesh example: '8801712345678'
+                Only used as a fallback when accessKey is empty.
+     email:     fallback mailto address, also only used when accessKey is
+                empty. Not where the direct sends go — that inbox is the
+                one you registered the key with.
      ------------------------------------------------------------------ */
   const CONTACT = {
+    accessKey: "aebb1d40-a040-4eba-93cd-e6f2f3f91f57",
     whatsapp: '',
     email: 'shorol2k14@gmail.com',
   };
@@ -435,8 +443,30 @@
       });
     });
 
+    const submitBtn = form.querySelector('.btn-submit');
+    const noteEl = form.querySelector('.form-note');
+    const isEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+    const setStatus = (message, tone) => {
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.classList.toggle('is-error', tone === 'error');
+      statusEl.classList.toggle('is-visible', Boolean(message));
+    };
+
+    // Without a key there is no backend to post to, so the button keeps its old
+    // behaviour — opening the visitor's own app. Say so, rather than promising a
+    // send that can't happen.
+    if (!CONTACT.accessKey && noteEl) {
+      noteEl.textContent = 'Opens your own ' + (CONTACT.whatsapp ? 'WhatsApp' : 'mail app') +
+        ' with the message ready — nothing is sent until you hit send there.';
+    }
+
+    let sending = false;
+
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if (sending) return;
 
       const results = inputs.map(validate);
       if (results.includes(false)) {
@@ -463,20 +493,69 @@
         '— sent from shorolrahman.com',
       ].join('\n');
 
+      const subject = 'New enquiry from the site — ' + (intentLabels[intent] || intent);
+
+      // Preferred path: post it to the backend so the visitor never leaves the page.
+      if (CONTACT.accessKey) {
+        sending = true;
+        const label = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending…';
+        }
+        setStatus('Sending…', 'pending');
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: CONTACT.accessKey,
+            subject: subject,
+            from_name: name + ' (shorolrahman.com)',
+            // Only a real address can be replied to directly; a phone number goes in
+            // the body instead so the reply-to header stays valid.
+            ...(isEmail(contact) ? { email: contact } : {}),
+            name: name,
+            'Reach them on': contact,
+            'They run': intentLabels[intent] || intent,
+            message: message,
+            // Only send botcheck when it's actually ticked. Sending it as a falsy
+            // value still reads as "present" downstream and gets the message binned.
+            ...(form.botcheck && form.botcheck.checked ? { botcheck: true } : {}),
+          }),
+        })
+          .then(res => res.json().catch(() => ({ success: res.ok })))
+          .then(res => {
+            if (!res || !res.success) throw new Error((res && res.message) || 'Send failed');
+            form.reset();
+            inputs.forEach(input => setError(input, ''));
+            setStatus('Sent — it\'s in my inbox. I\'ll reply within 24 hours, personally.', 'ok');
+          })
+          .catch(() => {
+            // Never swallow it. Hand back a working route rather than a dead end.
+            setStatus('That didn\'t go through — the connection dropped somewhere. Mail me directly at ' + CONTACT.email + ' and I\'ll pick it up.', 'error');
+          })
+          .then(() => {
+            sending = false;
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = label;
+            }
+          });
+        return;
+      }
+
+      // No key configured — fall back to handing the message to the visitor's own app.
       if (CONTACT.whatsapp) {
         window.open('https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(body), '_blank', 'noopener');
       } else {
-        const subject = 'New enquiry from the site — ' + (intentLabels[intent] || intent);
         window.location.href =
           'mailto:' + CONTACT.email +
           '?subject=' + encodeURIComponent(subject) +
           '&body=' + encodeURIComponent(body);
       }
 
-      if (statusEl) {
-        statusEl.textContent = 'Opening your ' + (CONTACT.whatsapp ? 'WhatsApp' : 'mail app') + ' with the message ready — hit send there and it reaches me.';
-        statusEl.classList.add('is-visible');
-      }
+      setStatus('Opening your ' + (CONTACT.whatsapp ? 'WhatsApp' : 'mail app') + ' with the message ready — hit send there and it reaches me.', 'ok');
     });
   }
 })();
