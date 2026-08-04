@@ -9,6 +9,19 @@
   --font-mono: 'JetBrains Mono', monospace;
   --font-body: 'Inter Tight', system-ui, sans-serif;
   --ease: cubic-bezier(0.2, 0.85, 0.3, 1);
+  /* Strong custom curves — the built-in CSS easings are too weak to read as intentional */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Real spring curves via linear(). Springs settle instead of stopping, which is
+     what makes a magnetic button or a popping badge feel physical rather than timed. */
+  --spring: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001);
+  --spring-snap: linear(0, 0.218 2.1%, 0.862 6.5%, 1.114, 1.209 10.5%, 1.205 12.4%, 1.128 16.4%, 0.99 22.6%, 0.968, 0.96 27.1%, 0.973, 0.998 36.6%, 1.007 42.5%, 1);
+  /* Durations — UI feedback stays under 300ms; scroll reveals are decorative and can breathe */
+  --dur-press: 140ms;
+  --dur-ui: 200ms;
+  --dur-reveal: 720ms;
+  --danger: #fb7185;
 }
 
 * { box-sizing: border-box; }
@@ -269,41 +282,68 @@ a:hover { color: var(--accent2); }
 }
 
 .btn-primary {
-  padding: 14px 26px;
+  display: inline-block;
+  padding: 15px 28px;
   border-radius: 12px;
   background: var(--accent);
   color: #05080e;
   font-weight: 600;
-  font-size: 15px;
-  transition: transform .3s var(--ease), background .28s ease, box-shadow .3s ease;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+  text-align: center;
+  box-shadow: 0 10px 30px -14px var(--accent);
+  transition: transform 160ms var(--ease-out), background 200ms ease, box-shadow 200ms ease;
 }
-.btn-primary:hover {
-  background: var(--accent2);
-  color: #05080e;
-  transform: translateY(-3px);
-  box-shadow: 0 14px 34px -12px var(--accent2);
-}
+/* Press feedback fires on pointer-down, so the button confirms it heard you */
+.btn-primary:active { transform: scale(0.97); }
 
 .btn-ghost {
-  padding: 14px 26px;
+  display: inline-block;
+  padding: 15px 28px;
   border-radius: 12px;
   border: 1px solid var(--line);
   color: var(--txt);
   font-weight: 600;
-  font-size: 15px;
+  font-size: 15.5px;
+  text-align: center;
   background: rgba(255, 255, 255, 0.03);
-  transition: transform .3s var(--ease), border-color .28s ease, color .25s ease;
+  transition: transform 160ms var(--ease-out), border-color 200ms ease, color 200ms ease;
 }
-.btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-3px);
+.btn-ghost:active { transform: scale(0.97); }
+
+/* Hover effects are gated: touch devices fire :hover on tap and get stuck in it */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: var(--accent2);
+    color: #05080e;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -12px var(--accent2);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
 }
+
+.hero-microcopy {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 16px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+
+/* Align the dot to the first line's optical centre, not the middle of a wrapped block */
+.dot-sm { width: 6px; height: 6px; flex: none; margin-top: 8px; }
 
 .hero-socials {
   display: flex;
   gap: 10px;
-  margin-top: 38px;
+  margin-top: 32px;
 }
 
 .social-link {
@@ -423,17 +463,29 @@ a:hover { color: var(--accent2); }
 }
 .section-head.is-in .section-rule { transform: scaleX(1); }
 
-/* Scroll reveal */
+/* Scroll reveal.
+   --i is the element's index within its grid, set by JS, so siblings cascade instead of
+   arriving as one slab. Stagger stays short (55ms) — long stagger reads as a slow page. */
 .reveal {
   opacity: 0;
   transform: translateY(26px) scale(0.985);
-  transition: opacity .8s var(--ease), transform .8s var(--ease);
+  transition:
+    opacity var(--dur-reveal) var(--ease-expo) var(--reveal-delay, 0ms),
+    transform var(--dur-reveal) var(--ease-expo) var(--reveal-delay, 0ms),
+    filter var(--dur-reveal) var(--ease-expo) var(--reveal-delay, 0ms);
 }
 .reveal.is-in {
   opacity: 1;
   transform: none;
 }
 .section-head.reveal { transform: translateY(18px); }
+
+/* Blur-to-focus is the expensive half of the reveal. Desktop only — the audience here is
+   mobile-heavy on mid-range hardware, and a blurred repaint per card is what drops frames. */
+@media (min-width: 900px) {
+  .reveal { filter: blur(7px); }
+  .reveal.is-in { filter: blur(0); }
+}
 
 /* ---------- Doors ---------- */
 .doors {
@@ -471,6 +523,12 @@ a:hover { color: var(--accent2); }
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+
+/* The ranking cue is worth a line of eyebrow on a wide card and not worth a ragged
+   second line on a narrow one — the door order and the accent already say it. */
+@media (max-width: 560px) {
+  .eyebrow-note { display: none; }
+}
 .door-a .door-eyebrow, .door-a .door-link { color: var(--accent); }
 .door-b .door-eyebrow, .door-b .door-link { color: var(--accent2); }
 
@@ -490,11 +548,46 @@ a:hover { color: var(--accent2); }
   text-wrap: pretty;
 }
 
+.door-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.btn-door {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 11px;
+  font-weight: 600;
+  font-size: 14.5px;
+  letter-spacing: -0.005em;
+  transition: transform 160ms var(--ease-out), background 200ms ease, box-shadow 200ms ease;
+}
+.btn-door:active { transform: scale(0.97); }
+
+.door-a .btn-door {
+  background: var(--accent);
+  color: #05080e;
+  box-shadow: 0 10px 26px -14px var(--accent);
+}
+.door-b .btn-door {
+  background: var(--accent2);
+  color: #05080e;
+  box-shadow: 0 10px 26px -14px var(--accent2);
+}
+
 .door-link {
   display: inline-block;
-  margin-top: 20px;
   font-family: var(--font-mono);
   font-size: 13.5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-door:hover { transform: translateY(-2px); }
+  .door-a .btn-door:hover { background: var(--accent); color: #05080e; box-shadow: 0 16px 32px -14px var(--accent); }
+  .door-b .btn-door:hover { background: var(--accent2); color: #05080e; box-shadow: 0 16px 32px -14px var(--accent2); }
 }
 
 /* ---------- About ---------- */
@@ -553,10 +646,33 @@ a:hover { color: var(--accent2); }
 }
 
 /* ---------- Ventures ---------- */
+.ventures-intro {
+  margin: -14px 0 24px;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--dim);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
 .ventures-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 20px;
+}
+
+/* The client-work card is the offer; the two brands beside it are evidence.
+   A brighter border and a lit top edge rank them without changing the layout. */
+.venture-lead {
+  border-color: rgba(52, 211, 153, 0.34);
+  background:
+    radial-gradient(420px 140px at 50% 0%, rgba(52, 211, 153, 0.13), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+}
+
+.badge-neutral {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--dim);
 }
 
 .venture-card {
@@ -786,6 +902,102 @@ a:hover { color: var(--accent2); }
   text-wrap: pretty;
 }
 
+/* ---------- Mid-page CTA band ---------- */
+.cta-band {
+  margin-top: 18px;
+  padding: clamp(26px, 3.4vw, 38px) clamp(24px, 3.4vw, 40px);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  border-radius: 20px;
+  background: linear-gradient(140deg, rgba(52, 211, 153, 0.12), rgba(255, 255, 255, 0.02));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+}
+
+.cta-band-copy { flex: 1 1 320px; }
+
+.cta-band h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 2.8vw, 27px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.cta-band p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dim);
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+
+/* ---------- Sticky mobile CTA ---------- */
+.sticky-cta {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 12px 12px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  background: rgba(10, 16, 25, 0.86);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.9);
+  /* Hidden state: nothing in the real world appears from nothing — start at 0.96, not 0 */
+  opacity: 0;
+  transform: translateY(120%) scale(0.96);
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+.sticky-cta.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.sticky-cta-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sticky-cta-copy strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.sticky-cta-copy span {
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+.sticky-cta .btn-primary {
+  flex: none;
+  padding: 12px 20px;
+  font-size: 14.5px;
+}
+
+@media (max-width: 780px) {
+  .sticky-cta { display: flex; }
+  /* Keep the footer clear of the floating bar */
+  .site-footer { padding-bottom: 76px; }
+}
+
 /* ---------- YouTube ---------- */
 .yt-card {
   display: flex;
@@ -917,43 +1129,208 @@ a:hover { color: var(--accent2); }
 
 /* ---------- Contact ---------- */
 .contact-card {
-  padding: clamp(44px, 6vw, 76px) clamp(24px, 4vw, 48px);
+  padding: clamp(30px, 4.4vw, 54px) clamp(22px, 3.6vw, 48px);
   border-radius: 26px;
   border: 1px solid rgba(52, 211, 153, 0.25);
-  text-align: center;
   background:
     radial-gradient(600px 300px at 50% 0%, rgba(52, 211, 153, 0.15), transparent 70%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: clamp(30px, 4vw, 56px);
+  align-items: start;
 }
 
 .contact-card h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(32px, 5.4vw, 50px);
+  font-size: clamp(30px, 4.4vw, 44px);
+  line-height: 1.08;
   letter-spacing: -0.035em;
   font-weight: 700;
   text-wrap: balance;
 }
 
-.contact-card p {
-  margin: 18px auto 0;
-  max-width: 60ch;
-  color: var(--dim);
-  font-size: 18px;
-  line-height: 1.65;
+.contact-lead {
+  margin: 18px 0 0;
+  max-width: 46ch;
+  color: var(--txt);
+  font-size: 18.5px;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
-.contact-actions {
-  display: flex;
+.trust-list {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
   gap: 12px;
-  justify-content: center;
-  margin-top: 34px;
-  flex-wrap: wrap;
 }
 
-.contact-actions .btn-primary { padding: 15px 30px; }
-.contact-actions .btn-ghost { padding: 15px 30px; background: none; }
+.trust-list li {
+  display: grid;
+  grid-template-columns: 15px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+
+.contact-alt {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 15px;
+  color: var(--dim);
+}
+
+/* ---------- Lead form ---------- */
+.lead-form {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.field { display: grid; gap: 9px; }
+
+.field-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--txt);
+  padding: 0;
+}
+
+.field-optional {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--dim);
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(4, 7, 12, 0.5);
+  color: var(--txt);
+  font-family: var(--font-body);
+  font-size: 16px; /* < 16px makes iOS Safari zoom the page on focus */
+  line-height: 1.5;
+  transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.input::placeholder { color: rgba(147, 161, 181, 0.6); }
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(4, 7, 12, 0.8);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+}
+
+textarea.input { resize: vertical; min-height: 108px; }
+
+.field.has-error .input { border-color: var(--danger); }
+.field.has-error .input:focus-visible { box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.2); }
+
+.field-error {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--danger);
+}
+
+/* Intent picker — segmented pills, so the first question costs one tap */
+.intent-field {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.intent-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.intent-option { position: relative; }
+
+.intent-option input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.intent-option span {
+  display: block;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--dim);
+  font-size: 14.5px;
+  transition: transform 160ms var(--ease-out), border-color 200ms ease, color 200ms ease, background 200ms ease;
+}
+
+.intent-option input:active + span { transform: scale(0.97); }
+
+.intent-option input:checked + span {
+  border-color: var(--accent);
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--accent);
+}
+
+.intent-option input:focus-visible + span {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+}
+
+.btn-submit {
+  margin-top: 4px;
+  border: 0;
+  width: 100%;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.form-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+
+.form-status {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+.form-status.is-visible { opacity: 1; transform: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .intent-option span:hover { border-color: rgba(52, 211, 153, 0.5); color: var(--txt); }
+  .intent-option input:checked + span:hover { color: var(--accent); }
+}
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); position: relative; z-index: 1; }
@@ -981,8 +1358,279 @@ a:hover { color: var(--accent2); }
 .footer-links a { color: var(--dim); transition: color .25s ease; }
 .footer-links a:hover { color: var(--accent); }
 
+/* ==================================================================
+   MOTION SYSTEM
+   Everything below is progressive: JS adds the hook classes only on
+   pointer-fine devices with motion allowed, so touch and reduced-motion
+   users fall through to the static styles above.
+   ================================================================== */
+
+/* Registered so it can be transitioned — plain custom properties can't animate */
+@property --spot-a {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+/* ---------- Hero headline: per-word mask reveal ---------- */
+/* Each word rides up from behind its own overflow mask. The padding/margin pair
+   gives descenders room so the mask never clips a 'y' or 'g'. */
+.split .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0.04em 0.16em;
+  margin: -0.08em -0.04em -0.16em;
+}
+
+/* An animation, not a transition-plus-trigger-class. The headline is the one thing on
+   the page that must never depend on a JS frame callback to become visible — a
+   throttled rAF in a backgrounded tab would leave it blank. This plays on its own the
+   moment .split lands, and browsers resume it when the tab comes forward. */
+.split .word-in {
+  display: inline-block;
+  animation: wordRise 900ms var(--ease-expo) var(--wd, 0ms) both;
+}
+
+@keyframes wordRise {
+  from { transform: translateY(115%) rotate(4deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* ---------- Magnetic pressables ---------- */
+/* The button leans toward the cursor and springs back on exit. Composed entirely
+   from variables so hover-lift, press-scale, and magnet offset never overwrite
+   each other the way three competing `transform` rules would. */
+.magnetic.magnetic {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  --mag-lift: 0px;
+  --mag-scale: 1;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate3d(var(--mag-x), calc(var(--mag-y) + var(--mag-lift)), 0) scale(var(--mag-scale));
+  transition: transform 480ms var(--spring), background var(--dur-ui) ease, box-shadow var(--dur-ui) ease, border-color var(--dur-ui) ease, color var(--dur-ui) ease;
+}
+
+/* While the pointer is inside, tracking must be near-instant — a spring here would
+   feel like drag. The spring is for the release. */
+.magnetic.is-pulling { transition-duration: 110ms; transition-timing-function: linear; }
+.magnetic.magnetic:active { --mag-scale: 0.97; transition-duration: var(--dur-press); }
+
+/* Cursor-tracked sheen, behind the label */
+.magnetic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(140px circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 255, 255, 0.32), transparent 62%);
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .magnetic.magnetic:hover { --mag-lift: -2px; }
+  .magnetic:hover::after { opacity: 1; }
+}
+
+/* A slow sheen sweeps the primary CTA three times when it first arrives, then stops.
+   Enough to pull the eye to the one action that matters; not enough to nag. */
+.btn-primary.sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.5) 50%, transparent 62%);
+  transform: translateX(-120%);
+  animation: sheenSweep 2.4s var(--ease-in-out) 3;
+  animation-delay: 1.1s;
+  pointer-events: none;
+}
+
+@keyframes sheenSweep {
+  0% { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(120%); }
+}
+
+/* ---------- Card spotlight ---------- */
+/* z-index:-1 inside an isolated card paints above the card's own background but
+   below its text — a wash that follows the cursor without dimming a single word. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(340px circle at var(--sx, 50%) var(--sy, 50%), rgba(52, 211, 153, calc(var(--spot-a) * 0.16)), transparent 68%);
+  transition: --spot-a 320ms ease;
+}
+.spotlight.hover-rose::before,
+.spotlight.door-b::before {
+  background: radial-gradient(340px circle at var(--sx, 50%) var(--sy, 50%), rgba(251, 204, 21, calc(var(--spot-a) * 0.16)), transparent 68%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before { --spot-a: 1; }
+}
+
+/* ---------- Card tilt ---------- */
+/* Kept to 5deg. Past that it stops reading as depth and starts reading as a gimmick. */
+.tilt.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--tl, 0px), 0);
+  transform-style: preserve-3d;
+  transition: transform 460ms var(--spring), border-color .3s ease, box-shadow .4s ease, opacity var(--dur-reveal) var(--ease-expo);
+}
+.tilt.is-tilting { transition-duration: 90ms; transition-timing-function: linear; }
+
+@media (hover: hover) and (pointer: fine) {
+  .tilt.tilt:hover { --tl: -6px; }
+}
+
+/* ---------- Link underline sweep ---------- */
+/* In from the left, out to the right — the origin flip is what stops it feeling
+   like a bar that just grows and shrinks in place. */
+.sweep { position: relative; }
+.sweep::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 340ms var(--ease-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sweep:hover::after,
+  a:hover > .sweep::after,
+  a:hover .sweep::after {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+}
+
+/* ---------- Nav: sliding active indicator ---------- */
+.nav { position: relative; isolation: isolate; }
+
+.nav-indicator {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 50%;
+  height: 34px;
+  width: var(--ni-w, 0px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  transform: translate3d(var(--ni-x, 0px), -50%, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 460ms var(--ease-expo), width 460ms var(--ease-expo), opacity 240ms ease;
+}
+.nav.has-active .nav-indicator { opacity: 1; }
+.nav-link.is-active { color: var(--txt); }
+
+/* ---------- Scroll-driven accents ---------- */
+/* Native scroll timelines: no JS, no scroll listener, and the compositor drives them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-num {
+      animation: numDrift linear both;
+      animation-timeline: view();
+      animation-range: entry 5% exit 95%;
+    }
+    @keyframes numDrift {
+      from { transform: translateY(16px); opacity: 0.3; }
+      42%, 58% { transform: none; opacity: 1; }
+      to { transform: translateY(-16px); opacity: 0.3; }
+    }
+
+    .builds-num {
+      animation: numScale linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+    @keyframes numScale {
+      from { transform: scale(0.86) translateY(24px); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress-bar {
+    animation: barGrow linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes barGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+/* ---------- Hero portrait ---------- */
+/* Wipes up into frame rather than fading — a fade would read as a slow image load. */
+@keyframes portraitIn {
+  from { clip-path: inset(0 0 100% 0 round 999px); }
+  to { clip-path: inset(0 0 0 0 round 999px); }
+}
+.portrait { animation: portraitIn 1s var(--ease-expo) .3s both; }
+
+/* Two parallax depths off one pointer position: the glow travels further than the
+   photo, which is what sells it as a lit object rather than a flat disc. */
+.portrait img {
+  transform: scale(1.06) translate3d(calc(var(--px, 0) * -9px), calc(var(--py, 0) * -9px), 0);
+  transition: transform 700ms var(--ease-expo);
+}
+.portrait-glow {
+  transform: translate3d(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 22px), 0);
+  transition: transform 900ms var(--ease-expo);
+}
+
+/* ---------- Counting numbers ---------- */
+.count { font-variant-numeric: tabular-nums; }
+
+/* ---------- Form feedback ---------- */
+/* Errors settle instead of buzzing — three decaying swings, then still. */
+@keyframes fieldShake {
+  0% { transform: translateX(0); }
+  18% { transform: translateX(-6px); }
+  38% { transform: translateX(5px); }
+  58% { transform: translateX(-3px); }
+  78% { transform: translateX(2px); }
+  100% { transform: translateX(0); }
+}
+.field.has-error .input { animation: fieldShake 420ms var(--ease-in-out); }
+
+.field-error {
+  transform: translateY(-4px);
+  opacity: 0;
+  transition: opacity 200ms ease, transform 200ms var(--ease-out);
+}
+.field.has-error .field-error { transform: none; opacity: 1; }
+
+/* Submit confirmation: the button acknowledges the click before the mail app opens */
+.btn-submit.is-sent { --mag-scale: 1; background: var(--accent); }
+
+/* ---------- Sticky CTA ---------- */
+/* Springs up with a little overshoot on entry; leaves fast and flat, because an
+   exit the user didn't ask to watch should get out of the way. */
+.sticky-cta { transition: opacity 260ms var(--ease-out), transform 240ms var(--ease-out); }
+.sticky-cta.is-visible { transition: opacity 300ms var(--ease-out), transform 620ms var(--spring); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 700px) {
+  .nav-indicator { display: none; }
   .header-inner { padding: 14px 20px; }
   .logo { font-size: 13px; gap: 8px; }
 
@@ -1012,6 +1660,20 @@ a:hover { color: var(--accent2); }
   }
   .nav-link { padding: 13px 16px; }
   .nav-cta { margin-left: 0; text-align: center; }
+
+  .hero-actions { display: grid; gap: 10px; }
+  .cta-band .btn-primary { width: 100%; }
+  .door-actions { gap: 14px; }
+  .intent-options { display: grid; }
+}
+
+/* Touch devices latch :hover after a tap — keep the colour shift, drop the lift */
+@media (hover: none) {
+  .nav-link:hover, .nav-cta:hover, .social-link:hover,
+  .door-card:hover, .venture-card:hover, .proof-card:hover,
+  .yt-card:hover, .btn-outline:hover {
+    transform: none;
+  }
 }
 
 @media (min-width: 600px) and (max-width: 875px) {
@@ -1023,13 +1685,41 @@ a:hover { color: var(--accent2); }
 }
 
 /* ---------- Motion preferences ---------- */
+/* Reduced motion means gentler and non-vestibular, not zero feedback.
+   Movement goes away; opacity and colour transitions stay, because they aid comprehension. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    transition-property: opacity, color, background-color, border-color, box-shadow !important;
+    transition-duration: 180ms !important;
   }
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; }
+  .reveal { opacity: 1; transform: none; filter: none; }
+  .sticky-cta { transform: none; }
+  .sticky-cta:not(.is-visible) { display: none; }
+  .bg-glow { display: none; }
+
+  /* Motion-system opt-outs. Position and depth go; the opacity and colour cues that
+     tell you what is hoverable and what just changed all stay. */
+  .split .word-in { animation: none; transform: none; opacity: 1; }
+  .split .word { overflow: visible; }
+  .magnetic.magnetic,
+  .tilt.tilt { transform: none; }
+  .btn-primary.sheen::before { display: none; }
+  .portrait { animation: none; clip-path: none; }
+  .portrait img,
+  .portrait-glow { transform: none; }
+  .portrait img { transform: scale(1.06); }
+  .nav-indicator { transition-property: opacity; }
+  .sweep::after { transform: scaleX(1); opacity: 0; transition-property: opacity; }
+  .sweep:hover::after { opacity: 1; }
+  .field.has-error .input { animation: none; }
+  .field-error { transform: none; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .sticky-cta { background: #0a1019; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
