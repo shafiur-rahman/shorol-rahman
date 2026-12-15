@@ -196,7 +196,7 @@
   /* ------------------------------------------------------------------
      Cards — cursor spotlight, and a shallow tilt on the two biggest ones.
      ------------------------------------------------------------------ */
-  const SPOTLIGHT = '.door-card, .venture-card, .belief-card, .proof-card, .yt-card, .builds-card, .moat-card, .cta-band, .numbers-note, .dayjob-bar';
+  const SPOTLIGHT = '.door-card, .venture-card, .belief-card, .proof-card, .yt-card, .builds-card, .moat-card, .cta-band, .numbers-note, .dayjob-bar, .product-card';
   document.querySelectorAll(SPOTLIGHT).forEach(el => {
     el.classList.add('spotlight');
     if (!richMotion) return;
@@ -318,6 +318,25 @@
     hero.addEventListener('pointerleave', () => {
       heroVisual.style.setProperty('--px', '0');
       heroVisual.style.setProperty('--py', '0');
+    });
+  }
+
+  // Theme toggle: light is the default, dark is remembered once chosen
+  const themeToggle = document.querySelector('.theme-toggle');
+  if (themeToggle) {
+    const root = document.documentElement;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const sync = () => {
+      const dark = root.dataset.theme === 'dark';
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      if (themeMeta) themeMeta.content = dark ? '#070b12' : '#f7f7f5';
+    };
+    sync();
+    themeToggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      sync();
     });
   }
 

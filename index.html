@@ -1,17 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shafiur Rahman Shorol — AI engineer for product companies</title>
-<meta name="description" content="I build AI that survives production. Seven years in payments and POS infrastructure, and two consumer brands I run on my own money — where every system gets tested first.">
+<meta name="description" content="I build AI that survives production. Seven years in payments and POS infrastructure, plus products I designed and shipped myself: Lumashot for Mac and Swipework on the web.">
 <meta property="og:title" content="Shafiur Rahman Shorol — AI engineer for product companies">
-<meta property="og:description" content="Most AI dies between the demo and the release. I'm the engineer who gets it across — with seven years of payments infrastructure and two brands on a real P&L behind me.">
+<meta property="og:description" content="Most AI dies between the demo and the release. I'm the engineer who gets it across — with seven years of payments infrastructure and my own shipped products behind me.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%23facc15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' font-weight='700' text-anchor='middle' fill='%2305080e'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f7f7f5">
+<script>
+  /* Light by default; a visitor who picked dark keeps it. Runs before paint so there is no flash. */
+  try {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+      document.querySelector('meta[name="theme-color"]').content = '#070b12';
+    }
+  } catch (e) {}
+</script>
 <link rel="stylesheet" href="styles.css">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -37,11 +47,16 @@
     </button>
     <nav class="nav" id="primary-nav" aria-label="Primary">
       <a href="#about" class="nav-link">About</a>
-      <a href="#ventures" class="nav-link">What I Run</a>
+      <a href="#products" class="nav-link">Products</a>
+      <a href="#work" class="nav-link">Work</a>
       <a href="#thinking" class="nav-link">How I Think</a>
       <a href="#proof" class="nav-link">Proof</a>
       <a href="#contact" class="nav-cta">Scope a build</a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
@@ -56,10 +71,10 @@
         I build AI that survives <span class="gradient-text">production</span>.
       </h1>
       <h2 class="hero-subhead rise" style="--d: .16s">Most AI dies between the demo and the release. I get it across.</h2>
-      <p class="hero-tagline rise" style="--d: .24s">Seven years building softwares that aren't allowed to fail. Two consumer brands — Abirash and XEYLA — that I run on my own money, where every system gets tested before it goes near your product.</p>
+      <p class="hero-tagline rise" style="--d: .24s">Seven years building software that isn't allowed to fail. Outside the day job I design and ship my own products, Lumashot for Mac and Swipework on the web, and every lesson from them goes into your build.</p>
       <div class="hero-actions rise" style="--d: .32s">
         <a href="#contact" class="btn-primary" data-cta="hero" data-intent="product">Scope a build with me</a>
-        <a href="#proof" class="btn-ghost">See the proof</a>
+        <a href="#products" class="btn-ghost">See what I've built</a>
       </div>
       <p class="hero-microcopy rise" style="--d: .36s">
         <span class="dot dot-sm" aria-hidden="true"></span>
@@ -103,12 +118,12 @@
         </div>
       </article>
       <article class="door-card door-b reveal">
-        <div class="door-eyebrow">For consumer brands</div>
-        <h3>Copy one thing that already works</h3>
-        <p>One or two outlets, everything living in WhatsApp and a notebook. You hear "AI" constantly and have no idea where to start. I'll point you at something already running in Abirash or XEYLA — no theory, no pilot.</p>
+        <div class="door-eyebrow">Use what I've built</div>
+        <h3>Tools for jobs you do every week</h3>
+        <p>Lumashot handles screenshots, markup and screen recording on your Mac in one keyboard-first app. Swipework turns a topic into a finished carousel post, written and designed. Both are free to start.</p>
         <div class="door-actions">
-          <a href="#contact" class="btn-door" data-intent="brand">Get one idea for my brand →</a>
-          <a href="#ventures" class="door-link">See the live case studies</a>
+          <a href="#products" class="btn-door">See the products →</a>
+          <a href="/lumashot/download" class="door-link" download>Download Lumashot</a>
         </div>
       </article>
     </div>
@@ -123,57 +138,85 @@
     <div class="about-grid">
       <div class="about-copy reveal">
         <p>Most of my seven-plus years as an engineer have gone into software that moves money. It's the kind of code that isn't allowed to fail quietly at 2am, and it leaves you with a particular sort of paranoia.</p>
-        <p>Then I opened <strong>Abirash</strong> — a sneaker label where I run operations and marketing end-to-end on AI: stock, shelf, ad creative, and the DMs that close the sale. The first six months taught me more about software than any year at a desk had — not because the work was harder, but because the feedback was instant. A bug gets logged and triaged. A customer who walks out just leaves.</p>
-        <p>That changed what I'm willing to ship. I stopped being impressed by things that work in a demo and started asking what happens on the worst day. <strong>XEYLA</strong> sharpened it further — an authentic Pakistani dress line where the same AI runs both the back office and the campaigns, because when authenticity is the entire product, what you automate has to be right before it's fast.</p>
-        <p>So nothing reaches a client that hasn't already cost me money first. It's the one credential I can't fake.</p>
+        <p>Outside the day job I build products of my own, end to end. <strong>Lumashot</strong> is a native Mac app for screenshots and screen recording. <strong>Swipework</strong> is an AI tool that turns a topic into a finished carousel post. Both started as problems I kept running into myself, and I designed, built, shipped and support both of them.</p>
+        <p>Shipping to strangers changes what you're willing to ship. Nobody reads the docs, nobody forgives a crash, and a confusing screen means they quietly leave. I stopped being impressed by things that work in a demo and started asking what happens on the worst day.</p>
+        <p>So the failure modes get found on my products first, not on yours. It's the one credential I can't fake.</p>
       </div>
       <blockquote class="moat-card reveal">
         <div class="moat-eyebrow">The moat</div>
-        <p class="moat-quote">An AI engineer can build a demo. An operator can describe the real problem. I do both in the same week, on my own money.</p>
-        <p class="moat-sub">Engineers don't carry inventory. Brand owners can't ship code. I'm the overlap.</p>
+        <p class="moat-quote">Plenty of engineers can build a demo. I take my own products from idea to download page, then support the people who use them.</p>
+        <p class="moat-sub">Payments infrastructure by day, my own products the rest of the time. Both have to work on the worst day.</p>
       </blockquote>
     </div>
   </section>
 
-  <section id="ventures" class="section">
+  <section id="products" class="section">
     <div class="section-head reveal">
       <span class="section-num">02</span>
-      <h2>What I Run</h2>
+      <h2>Products</h2>
       <div class="section-rule"></div>
     </div>
-    <p class="ventures-intro reveal">Alpha Centuri is where client work lands. The two brands are the lab it gets tested in.</p>
-    <div class="ventures-grid">
-      <a href="https://alphacenturiai.com" class="venture-card venture-lead hover-green reveal" target="_blank" rel="noopener">
-        <div class="venture-top">
-          <span class="venture-badge badge-green">The work</span>
-          <span class="venture-meta">US · UK · Europe</span>
+    <p class="ventures-intro reveal">Software I designed, built and shipped myself. Each one goes after a problem people run into every week.</p>
+    <div class="products-grid">
+      <article class="product-card reveal">
+        <a href="/lumashot/" class="product-media" tabindex="-1" aria-hidden="true">
+          <img src="/lumashot/images/home-light.webp" alt="" width="920" height="565" loading="lazy">
+        </a>
+        <div class="product-body">
+          <div class="product-head">
+            <img class="product-icon" src="/lumashot/images/icon.png" alt="" width="44" height="44" loading="lazy">
+            <div>
+              <h3>Lumashot</h3>
+              <span class="venture-meta">Mac app · Free</span>
+            </div>
+          </div>
+          <p class="product-problem">Screenshots and screen recordings usually take three apps and a lot of dragging.</p>
+          <p>Lumashot does capture, scrolling pages, markup, text recognition and recording with a camera bubble in one keyboard-first Mac app.</p>
+          <div class="product-links">
+            <a href="/lumashot/" class="product-link">Learn more →</a>
+            <a href="/lumashot/download" class="product-link product-link-primary" download>Download for Mac</a>
+          </div>
         </div>
-        <h3>Alpha Centuri AI</h3>
-        <div class="venture-role role-green">AI-native software company</div>
-        <p>Where product companies hire me. Builds AI-native software for clients across the US, UK, and Europe — architecture, cost, and failure modes agreed before a line gets written.</p>
-        <span class="venture-url">alphacenturiai.com →</span>
-      </a>
-      <a href="https://abirash.com" class="venture-card hover-green reveal" target="_blank" rel="noopener">
-        <div class="venture-top">
-          <span class="venture-badge badge-neutral">The lab</span>
-          <span class="venture-meta">Mymensingh · Est. 2023</span>
+      </article>
+      <article class="product-card reveal">
+        <a href="https://www.swipeworkai.com/" class="product-media" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener">
+          <img src="/assets/swipework-preview.webp" alt="" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="product-body">
+          <div class="product-head">
+            <img class="product-icon" src="/assets/swipework-icon.svg" alt="" width="44" height="44" loading="lazy">
+            <div>
+              <h3>Swipework</h3>
+              <span class="venture-meta">Web app · Free plan</span>
+            </div>
+          </div>
+          <p class="product-problem">A good carousel post eats an afternoon of writing and layout.</p>
+          <p>Swipework drafts the slides and caption from a topic in English, Bangla or Banglish, lays them out in your brand kit, and exports PNG or PDF for Instagram and LinkedIn.</p>
+          <div class="product-links">
+            <a href="https://www.swipeworkai.com/" class="product-link" target="_blank" rel="noopener">Visit site →</a>
+            <a href="https://www.swipeworkai.com/app" class="product-link product-link-primary" target="_blank" rel="noopener">Start free</a>
+          </div>
         </div>
-        <h3>Abirash</h3>
-        <div class="venture-role role-green">Sneaker brand</div>
-        <p>Real inventory, real customers, real margins. Nothing reaches a client that hasn't already cost me money here first.</p>
-        <span class="venture-url">abirash.com →</span>
-      </a>
-      <a href="https://xelya.xyz" class="venture-card hover-rose reveal" target="_blank" rel="noopener">
-        <div class="venture-top">
-          <span class="venture-badge badge-neutral">The lab</span>
-          <span class="venture-meta">Gulshan / Banani</span>
-        </div>
-        <h3>XEYLA</h3>
-        <div class="venture-role role-rose">Authentic Pakistani dress brand</div>
-        <p>Genuine Pakistani dresses, imported and sold direct — no middleman markup, no guesswork on quality. Authenticity is the entire product, which makes it an honest test of what AI can and can't claim.</p>
-        <span class="venture-url">xelya.xyz →</span>
-      </a>
+      </article>
     </div>
+  </section>
+
+  <section id="work" class="section">
+    <div class="section-head reveal">
+      <span class="section-num">03</span>
+      <h2>Work</h2>
+      <div class="section-rule"></div>
+    </div>
+    <a href="https://alphacenturiai.com" class="venture-card venture-lead venture-wide hover-green reveal" target="_blank" rel="noopener">
+      <div class="venture-top">
+        <span class="venture-badge badge-green">Client work</span>
+        <span class="venture-meta">US · UK · Europe</span>
+      </div>
+      <h3>Alpha Centuri AI</h3>
+      <div class="venture-role role-green">AI-native software company</div>
+      <p>Where product companies hire me. Builds AI-native software for clients across the US, UK, and Europe — architecture, cost, and failure modes agreed before a line gets written.</p>
+      <span class="venture-url">alphacenturiai.com →</span>
+    </a>
     <div class="dayjob-bar reveal">
       <div class="dayjob-left">
         <span class="dayjob-eyebrow">Day job</span>
@@ -182,23 +225,17 @@
       </div>
       <span class="dayjob-right">7+ years · payments &amp; POS</span>
     </div>
-    <div class="product-bar reveal">
-      <img class="product-icon" src="/lumashot/images/icon.png" alt="" width="52" height="52" loading="lazy">
-      <div class="product-text">
-        <span class="dayjob-eyebrow">Built by me</span>
-        <strong>Lumashot</strong>
-        <span class="product-line">A native Mac app for screenshots, screen recordings, annotation and a face-cam bubble.</span>
-      </div>
-      <div class="product-links">
-        <a href="/lumashot/" class="product-link">Learn more →</a>
-        <a href="/lumashot/download" class="product-link product-link-primary" download>Download for Mac</a>
-      </div>
+    <div class="portfolio-row reveal">
+      <span class="dayjob-eyebrow">Also in the portfolio</span>
+      <a href="https://abirash.com" class="portfolio-item" target="_blank" rel="noopener"><strong>Abirash</strong> sneaker brand</a>
+      <a href="https://xelya.xyz" class="portfolio-item" target="_blank" rel="noopener"><strong>XEYLA</strong> Pakistani dress brand</a>
+      <span class="portfolio-note">Retail businesses in Bangladesh</span>
     </div>
   </section>
 
   <section id="thinking" class="section">
     <div class="section-head reveal">
-      <span class="section-num">03</span>
+      <span class="section-num">04</span>
       <h2>How I Think</h2>
       <div class="section-rule"></div>
     </div>
@@ -221,7 +258,7 @@
         <div class="belief-num stroke-green">03</div>
         <div>
           <h3>Engineers should own something.</h3>
-          <p>Carrying inventory, chasing a customer, eating a loss makes you a dramatically better engineer — and a much harder person to sell a bad architecture to.</p>
+          <p>Shipping your own product, answering its support emails, watching someone get stuck on a screen you designed — it makes you a dramatically better engineer, and a much harder person to sell a bad architecture to.</p>
         </div>
       </article>
     </div>
@@ -229,7 +266,7 @@
 
   <section id="proof" class="section">
     <div class="section-head reveal">
-      <span class="section-num">04</span>
+      <span class="section-num">05</span>
       <h2>Receipts</h2>
       <div class="section-rule"></div>
     </div>
@@ -251,22 +288,22 @@
       <div class="proof-card reveal">
         <span class="check" aria-hidden="true">✓</span>
         <div>
-          <div class="proof-title">Runs two consumer brands on a real P&amp;L</div>
-          <div class="proof-body">Abirash and XEYLA — inventory, staff, customers, losses. My own money, not a case study I read.</div>
+          <div class="proof-title">Two products shipped solo</div>
+          <div class="proof-body">Lumashot, a native Mac app, and Swipework, an AI web app. Designed, built, launched and supported by me.</div>
         </div>
       </div>
       <div class="proof-card reveal">
         <span class="check" aria-hidden="true">✓</span>
         <div>
           <div class="proof-title">Ships AI systems hands-on</div>
-          <div class="proof-body">Built into my own operations first, then into client products — not narrated from the sidelines.</div>
+          <div class="proof-body">Built into my own products first, then into client products — not narrated from the sidelines.</div>
         </div>
       </div>
       <div class="proof-card reveal">
         <span class="check" aria-hidden="true">✓</span>
         <div>
-          <div class="proof-title">Built Abirash's inventory &amp; sales app solo</div>
-          <div class="proof-body">The tool my own employees run the shop on daily — shipped with Cursor while it was still in beta.</div>
+          <div class="proof-title">Built a retail inventory &amp; sales app solo</div>
+          <div class="proof-body">Stock, sales and reporting in one app that staff use every day — shipped with Cursor while it was still in beta.</div>
         </div>
       </div>
       <div class="proof-card reveal">
@@ -279,7 +316,7 @@
     </div>
     <div class="numbers-note reveal">
       <span class="numbers-eyebrow">Numbers</span>
-      <p>Order volume, conversion, and cost-per-result from Abirash and XEYLA land here as the experiments close out. I don't publish a stat I can't back up.</p>
+      <p>Usage and growth numbers from Lumashot and Swipework land here as they come in. I don't publish a stat I can't back up.</p>
     </div>
     <div class="cta-band reveal">
       <div class="cta-band-copy">
@@ -292,7 +329,7 @@
 
   <section class="section">
     <div class="section-head reveal">
-      <span class="section-num">05</span>
+      <span class="section-num">06</span>
       <h2>On YouTube</h2>
       <div class="section-rule"></div>
     </div>
@@ -310,14 +347,14 @@
 
   <section class="section">
     <div class="section-head reveal">
-      <span class="section-num">06</span>
+      <span class="section-num">07</span>
       <h2>The Builds</h2>
       <div class="section-rule"></div>
     </div>
     <div class="builds-card reveal">
       <div class="builds-copy">
         <h3>Every AI experiment, documented in public.</h3>
-        <p>The plan is 40+ AI builds, each written up the same way: the setup, the result, and what it cost — including the ones that failed. Most run through Abirash and XEYLA first, because that's where I can publish real numbers without a client's permission.</p>
+        <p>The plan is 40+ AI builds, each written up the same way: the setup, the result, and what it cost — including the ones that failed. Most run through my own products first, because that's where I can publish real numbers without a client's permission.</p>
         <div class="builds-actions">
           <a href="https://www.facebook.com/share/1DXiFiYFRj/" class="btn-outline" target="_blank" rel="noopener">Follow on Facebook</a>
           <a href="https://www.instagram.com/shoroluniverse" class="btn-outline" target="_blank" rel="noopener">Follow on Instagram</a>
