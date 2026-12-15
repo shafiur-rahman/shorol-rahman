@@ -782,6 +782,40 @@ a:hover { color: var(--accent2); }
 .dayjob-role { font-size: 15px; color: var(--dim); }
 .dayjob-right { font-size: 14.5px; color: var(--dim); }
 
+/* Product strip: same weight as the day-job bar, with an icon and two links */
+.product-bar {
+  margin-top: 14px;
+  padding: 22px 30px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  transition: opacity .8s var(--ease), transform .8s var(--ease), border-color .3s ease;
+}
+.product-bar:hover { border-color: rgba(52, 211, 153, 0.34); }
+.product-icon { width: 52px; height: 52px; border-radius: 12px; flex: none; }
+.product-text { display: flex; flex-direction: column; gap: 4px; flex: 1 1 280px; min-width: 0; }
+.product-text strong { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.product-line { font-size: 15px; color: var(--dim); line-height: 1.55; text-wrap: pretty; }
+.product-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.product-link {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--txt);
+  text-decoration: none;
+  transition: border-color var(--dur-ui) ease, background var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
+}
+.product-link:hover { border-color: var(--accent); color: var(--txt); }
+.product-link:active { transform: scale(0.97); }
+.product-link-primary { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.34); color: var(--accent); }
+.product-link-primary:hover { background: rgba(52, 211, 153, 0.22); color: var(--accent); }
+
 /* ---------- Beliefs ---------- */
 .beliefs { display: grid; gap: 18px; }
 
