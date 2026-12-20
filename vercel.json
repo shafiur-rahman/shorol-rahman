@@ -21,7 +21,7 @@
   "redirects": [
     {
       "source": "/lumashot/download",
-      "destination": "/lumashot/downloads/Lumashot-1.0.2.dmg",
+      "destination": "/lumashot/downloads/Lumashot-1.0.3.dmg",
       "permanent": false
     },
     {
@@ -31,6 +31,11 @@
     },
     {
       "source": "/lumashot/downloads/Lumashot-1.0.1.dmg",
+      "destination": "/lumashot/download",
+      "permanent": false
+    },
+    {
+      "source": "/lumashot/downloads/Lumashot-1.0.2.dmg",
       "destination": "/lumashot/download",
       "permanent": false
     }
