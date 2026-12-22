@@ -1,43 +1,14 @@
 {
-  "headers": [
-    {
-      "source": "/lumashot/downloads/(.*)\\.dmg",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/x-apple-diskimage"
-        },
-        {
-          "key": "Content-Disposition",
-          "value": "attachment"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600"
-        }
-      ]
-    }
-  ],
   "redirects": [
     {
-      "source": "/lumashot/download",
-      "destination": "/lumashot/downloads/Lumashot-1.0.3.dmg",
-      "permanent": false
+      "source": "/lumashot",
+      "destination": "https://lumashot.shorolrahman.com/",
+      "permanent": true
     },
     {
-      "source": "/lumashot/downloads/Lumashot-1.0.0.dmg",
-      "destination": "/lumashot/download",
-      "permanent": false
-    },
-    {
-      "source": "/lumashot/downloads/Lumashot-1.0.1.dmg",
-      "destination": "/lumashot/download",
-      "permanent": false
-    },
-    {
-      "source": "/lumashot/downloads/Lumashot-1.0.2.dmg",
-      "destination": "/lumashot/download",
-      "permanent": false
+      "source": "/lumashot/:path*",
+      "destination": "https://lumashot.shorolrahman.com/:path*",
+      "permanent": true
     }
   ]
 }
