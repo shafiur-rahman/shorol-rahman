@@ -6,6 +6,11 @@
       "permanent": true
     },
     {
+      "source": "/lumashot/",
+      "destination": "https://lumashot.shorolrahman.com/",
+      "permanent": true
+    },
+    {
       "source": "/lumashot/:path*",
       "destination": "https://lumashot.shorolrahman.com/:path*",
       "permanent": true
