@@ -1,0 +1,14 @@
+# Not part of the site: drafts, private notes, source images and local tooling
+Shorol Rahman.dc.html
+support.js
+image-slot.js
+*.md
+skills-lock.json
+.agents
+.claude
+tools
+assets/_hero-mask.png
+assets/_hero-source.png
+assets/hero-16x9.webp
+assets/hero-21x9.webp
+assets/portrait-original.jpg
