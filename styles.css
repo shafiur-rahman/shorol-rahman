@@ -487,6 +487,7 @@ a:hover { color: var(--accent2); }
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 28px 96px;
+  scroll-margin-top: 112px; /* clears the fixed header when the menu jumps here */
 }
 
 .section-last { padding-bottom: 100px; }
@@ -841,73 +842,257 @@ a:hover { color: var(--accent2); }
 .dayjob-role { font-size: 15px; color: var(--dim); }
 .dayjob-right { font-size: 14.5px; color: var(--dim); }
 
-/* Products lead the page: two big cards, each with a real screenshot, the problem
-   it solves in one line, and two actions. */
-.products-grid {
+/* Products: one full-width panel each. The left column answers the same questions in the
+   same order for both; the right shows the product doing its one job. */
+.products { display: grid; gap: 24px; }
+.product-row {
+  --panel: #ffffff;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: 22px;
-}
-.product-card {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
   border: 1px solid var(--line);
   border-radius: 20px;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(var(--ink-rgb), 0.045), rgba(var(--ink-rgb), 0.015));
-  transition: opacity .8s var(--ease), transform .4s var(--ease), border-color .3s ease, box-shadow .4s ease;
+  background: var(--panel);
 }
-.product-card:hover {
-  border-color: rgba(52, 211, 153, 0.4);
-  box-shadow: 0 26px 56px -28px var(--shadow);
-}
-.product-media {
-  display: block;
-  aspect-ratio: 1200 / 630;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  background: rgba(var(--ink-rgb), 0.04);
-}
-.product-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  transition: transform .6s var(--ease-out);
-}
-.product-card:hover .product-media img { transform: scale(1.025); }
-.product-body {
+:root[data-theme="dark"] .product-row { --panel: #0f1621; }
+.product-info {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  padding: 26px 28px 28px;
+  padding: 36px;
 }
-.product-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-.product-head h3 {
-  margin: 0 0 2px;
+.product-name { display: flex; align-items: center; gap: 14px; }
+.product-name > img, .product-name > svg { flex: none; width: 52px; height: 52px; }
+.swipework-mark { color: #1a1714; }
+:root[data-theme="dark"] .swipework-mark { color: #f2efea; }
+.product-name h3 {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(22px, 2.6vw, 25px);
+  font-size: 24px;
+  line-height: 1.15;
   letter-spacing: -0.03em;
   font-weight: 700;
 }
-.product-icon { width: 44px; height: 44px; border-radius: 11px; flex: none; }
-.product-problem {
-  margin: 0 0 8px;
-  font-size: 16.5px;
-  font-weight: 600;
-  line-height: 1.45;
+.product-name span { font-size: 15px; line-height: 1.4; color: var(--dim); }
+.product-line {
+  margin: 24px 0 0;
+  font-size: 21px;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  font-weight: 500;
   color: var(--txt);
   text-wrap: pretty;
 }
-.product-body p:not(.product-problem) {
-  margin: 0 0 22px;
+.product-facts { margin: 24px 0 28px; }
+.product-facts > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
   font-size: 15px;
-  line-height: 1.65;
-  color: var(--dim);
-  text-wrap: pretty;
+  line-height: 1.45;
 }
-.product-body .product-links { margin-top: auto; }
+.product-facts > div:last-child { border-bottom: 1px solid var(--line); }
+.product-facts dt { color: var(--dim); }
+.product-facts dd { margin: 0; color: var(--txt); text-wrap: pretty; }
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: auto;
+}
+.product-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
+}
+.product-btn:hover { color: var(--on-accent); }
+.product-btn:active { transform: scale(0.97); }
+.product-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.product-more:hover { color: var(--accent); }
+.product-more svg {
+  width: 7px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-btn:hover { background: color-mix(in srgb, var(--accent) 88%, var(--txt)); }
+  .product-more:hover svg { transform: translateX(3px); }
+}
+
+.product-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px;
+  border-left: 1px solid var(--line);
+}
+.stage-lumashot { background: #e9edf5; }
+.stage-swipework { background: #e9e1d4; }
+:root[data-theme="dark"] .stage-lumashot { background: #182132; }
+:root[data-theme="dark"] .stage-swipework { background: #211d18; }
+
+/* Lumashot: the real window, a click on Record Screen, and that same spot at 2x.
+   --cx/--cy are where the button sits in the screenshot. */
+.shot-window {
+  --cx: 76.4%;
+  --cy: 23%;
+  position: relative;
+  margin-bottom: 9%;
+}
+.shot-window > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.1), 0 18px 40px -12px rgba(15, 23, 42, 0.28);
+}
+.shot-click {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 2px #fff;
+}
+.shot-cursor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  fill: #111;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.shot-zoom {
+  position: absolute;
+  right: -2.5%;
+  bottom: -15%;
+  width: 50%;
+  aspect-ratio: 16 / 9;
+  transform-origin: 58% -85%; /* grows out of the click */
+  transition: opacity 320ms ease 420ms, transform 620ms var(--ease-expo) 420ms;
+}
+.shot-zoom-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 4px rgba(15, 23, 42, 0.12), 0 24px 48px -12px rgba(15, 23, 42, 0.45);
+}
+.shot-zoom-view img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 400%; /* 2x the window: 2 / 0.5 */
+  max-width: none;
+  height: auto;
+  transform: translate(calc(var(--cx) * -1), calc(var(--cy) * -1));
+}
+.shot-zoom-view .shot-click { left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+.shot-zoom-view .shot-cursor { width: 28px; }
+.shot-tag {
+  position: absolute;
+  left: 12px;
+  top: -14px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: #101828;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+/* Swipework: the topic that goes in, the slides that come out */
+.stage-swipework { gap: 24px; }
+.topic-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(26, 23, 20, 0.08), 0 8px 24px -12px rgba(26, 23, 20, 0.25);
+  color: #1a1714;
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+.topic-bar span { flex: 1; min-width: 0; text-wrap: pretty; }
+.topic-bar b {
+  flex: none;
+  padding: 0 16px;
+  border-radius: 9px;
+  background: #1a1714;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 40px;
+}
+.topic-slides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.topic-slides img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 12px 28px -14px rgba(26, 23, 20, 0.4);
+  transition: opacity 420ms ease, transform 620ms var(--ease-expo);
+  transition-delay: 320ms;
+}
+.topic-slides img:nth-child(2) { transition-delay: 400ms; }
+.topic-slides img:nth-child(3) { transition-delay: 480ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-row:not(.is-in) .shot-zoom { opacity: 0; transform: scale(0.5); }
+  .product-row:not(.is-in) .topic-slides img { opacity: 0; transform: translateY(16px); }
+}
+
+@media (max-width: 960px) {
+  .product-row { grid-template-columns: minmax(0, 1fr); }
+  .product-stage { padding: 36px; border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .product-info { padding: 24px 22px; }
+  .product-stage { padding: 24px 22px; }
+  .stage-swipework { gap: 16px; }
+  .shot-window { margin-bottom: 24%; }
+  .shot-zoom { width: 78%; bottom: -44%; right: 0; transform-origin: 70% -20%; }
+  .shot-zoom-view img { width: 256%; }
+  .shot-window > .shot-click { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  .shot-window > .shot-click .shot-cursor { width: 10px; }
+  .shot-zoom-view .shot-click { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+  .shot-zoom-view .shot-cursor { width: 20px; }
+  .topic-bar { padding: 12px 16px; font-size: 15px; }
+  .topic-bar b { display: none; }
+  .topic-slides { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .topic-slides img:nth-child(3) { display: none; }
+}
 
 /* Client work: one wide card now that it stands alone */
 .venture-wide { margin-bottom: 0; }
@@ -930,21 +1115,6 @@ a:hover { color: var(--accent2); }
 .portfolio-item:hover, .portfolio-item:hover strong { color: var(--accent); }
 .portfolio-note { margin-left: auto; font-size: 13px; }
 @media (max-width: 560px) { .portfolio-note { margin-left: 0; } }
-.product-links { display: flex; gap: 10px; flex-wrap: wrap; }
-.product-link {
-  padding: 10px 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--txt);
-  text-decoration: none;
-  transition: border-color var(--dur-ui) ease, background var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
-}
-.product-link:hover { border-color: var(--accent); color: var(--txt); }
-.product-link:active { transform: scale(0.97); }
-.product-link-primary { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.34); color: var(--accent); }
-.product-link-primary:hover { background: rgba(52, 211, 153, 0.22); color: var(--accent); }
 
 /* ---------- Beliefs ---------- */
 .beliefs { display: grid; gap: 18px; }

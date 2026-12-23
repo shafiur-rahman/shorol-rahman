@@ -196,7 +196,7 @@
   /* ------------------------------------------------------------------
      Cards — cursor spotlight, and a shallow tilt on the two biggest ones.
      ------------------------------------------------------------------ */
-  const SPOTLIGHT = '.door-card, .venture-card, .belief-card, .proof-card, .yt-card, .builds-card, .moat-card, .cta-band, .numbers-note, .dayjob-bar, .product-card';
+  const SPOTLIGHT = '.door-card, .venture-card, .belief-card, .proof-card, .yt-card, .builds-card, .moat-card, .cta-band, .numbers-note, .dayjob-bar';
   document.querySelectorAll(SPOTLIGHT).forEach(el => {
     el.classList.add('spotlight');
     if (!richMotion) return;
