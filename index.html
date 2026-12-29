@@ -3,30 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shorol Rahman — AI engineer for product companies</title>
+<title>Shafiur Rahman Shorol — AI engineer for product companies</title>
 <meta name="description" content="I build AI that survives production. Seven years in payments and POS infrastructure, plus products I designed and shipped myself: Lumashot for Mac and Swipework on the web.">
-<meta property="og:title" content="Shorol Rahman — AI engineer for product companies">
+<meta property="og:title" content="Shafiur Rahman Shorol — AI engineer for product companies">
 <meta property="og:description" content="Most AI dies between the demo and the release. I'm the engineer who gets it across — with seven years of payments infrastructure and my own shipped products behind me.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://shorolrahman.com/">
-<meta property="og:image" content="https://shorolrahman.com/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="I build AI that survives production. Shorol Rahman, AI engineer.">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://shorolrahman.com/">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%23facc15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' font-weight='700' text-anchor='middle' fill='%2305080e'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#f5f5f7">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f7f7f5">
 <script>
   /* Light by default; a visitor who picked dark keeps it. Runs before paint so there is no flash. */
   try {
     if (localStorage.getItem('theme') === 'dark') {
       document.documentElement.dataset.theme = 'dark';
-      document.querySelector('meta[name="theme-color"]').content = '#000000';
+      document.querySelector('meta[name="theme-color"]').content = '#070b12';
     }
   } catch (e) {}
 </script>
@@ -41,9 +33,15 @@
 </head>
 <body>
 
+<div class="bg-glow" aria-hidden="true"></div>
+
 <header class="site-header">
+  <div class="progress-bar" aria-hidden="true"></div>
   <div class="header-inner">
-    <a href="#home" class="logo">Shorol Rahman</a>
+    <a href="#home" class="logo">
+      <span class="logo-mark">S</span>
+      <span>Shafiur Rahman Shorol</span>
+    </a>
     <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
     </button>
@@ -51,9 +49,8 @@
       <a href="#about" class="nav-link">About</a>
       <a href="#products" class="nav-link">Products</a>
       <a href="#work" class="nav-link">Work</a>
-      <a href="#thinking" class="nav-link">How I think</a>
+      <a href="#thinking" class="nav-link">How I Think</a>
       <a href="#proof" class="nav-link">Proof</a>
-      <a href="#guides" class="nav-link">Guides</a>
       <a href="#contact" class="nav-cta">Scope a build</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
@@ -66,15 +63,18 @@
 <main>
   <section id="home" class="hero">
     <div class="hero-copy">
-      <p class="eyebrow rise" style="--d: 0s">AI engineer, Bangladesh</p>
+      <div class="hero-badge rise" style="--d: 0s">
+        <span class="dot" aria-hidden="true"></span>
+        Shafiur Rahman Shorol — AI engineer, Bangladesh
+      </div>
       <h1 class="hero-title rise" style="--d: .08s">
-        I build AI that survives <span class="accent-text">production.</span>
+        I build AI that survives <span class="gradient-text">production</span>.
       </h1>
       <h2 class="hero-subhead rise" style="--d: .16s">Most AI dies between the demo and the release. I get it across.</h2>
       <p class="hero-tagline rise" style="--d: .24s">Seven years building software that isn't allowed to fail. Outside the day job I design and ship my own products, Lumashot for Mac and Swipework on the web, and every lesson from them goes into your build.</p>
       <div class="hero-actions rise" style="--d: .32s">
         <a href="#contact" class="btn-primary" data-cta="hero" data-intent="product">Scope a build with me</a>
-        <a href="#products" class="more">See what I've built <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></a>
+        <a href="#products" class="btn-ghost">See what I've built</a>
       </div>
       <p class="hero-microcopy rise" style="--d: .36s">
         <span class="dot dot-sm" aria-hidden="true"></span>
@@ -96,26 +96,12 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="portrait-stage">
-        <div class="portrait-ring">
-          <div class="portrait">
-            <img src="assets/portrait-blazer.webp" alt="Portrait of Shorol Rahman" id="portrait-img" width="800" height="951" fetchpriority="high">
-            <div class="portrait-fallback" aria-hidden="true">SR</div>
-          </div>
+      <div class="portrait-glow" aria-hidden="true"></div>
+      <div class="portrait-ring">
+        <div class="portrait">
+          <img src="assets/portrait.jpg" alt="Portrait of Shafiur Rahman Shorol" id="portrait-img">
+          <div class="portrait-fallback" aria-hidden="true">SR</div>
         </div>
-        <a href="#work" class="obj obj-terminal" aria-label="Payments and POS, see the work">
-          <img src="assets/3d/terminal.webp" alt="" width="296" height="560">
-          <span class="obj-tip" aria-hidden="true">Payments &amp; POS</span>
-        </a>
-        <a href="#products" class="obj obj-lumashot" aria-label="Lumashot, see the products">
-          <img src="assets/3d/lumashot.webp" alt="" width="233" height="240">
-          <span class="obj-tip" aria-hidden="true">Lumashot</span>
-        </a>
-        <a href="#products" class="obj obj-swipework" aria-label="Swipework, see the products">
-          <img class="on-light" src="assets/3d/swipework.webp" alt="" width="210" height="220">
-          <img class="on-dark" src="assets/3d/swipework-dark.webp" alt="" width="210" height="220" loading="lazy">
-          <span class="obj-tip" aria-hidden="true">Swipework</span>
-        </a>
       </div>
     </div>
   </section>
@@ -123,28 +109,32 @@
   <section class="doors">
     <div class="doors-grid">
       <article class="door-card door-a reveal">
-        <p class="eyebrow">For product companies</p>
+        <div class="door-eyebrow">For product companies<span class="eyebrow-note"> · most of my work</span></div>
         <h3>Ship AI that doesn't die in staging</h3>
         <p>Funded team, real users, and a prototype that impressed everyone until it met real traffic. You want an engineer who thinks in outcomes and P&amp;L — architecture, cost, and failure modes on the table before a line gets written.</p>
         <div class="door-actions">
-          <a href="#contact" class="btn-door" data-intent="product">Scope a build with me</a>
-          <a href="https://alphacenturiai.com/#/work" class="more" target="_blank" rel="noopener">See the engineering work <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></a>
+          <a href="#contact" class="btn-door" data-intent="product">Scope a build with me →</a>
+          <a href="https://alphacenturiai.com/#/work" class="door-link" target="_blank" rel="noopener">See the engineering work</a>
         </div>
       </article>
       <article class="door-card door-b reveal">
-        <p class="eyebrow">Use what I've built</p>
+        <div class="door-eyebrow">Use what I've built</div>
         <h3>Tools for jobs you do every week</h3>
         <p>Lumashot handles screenshots, markup and screen recording on your Mac in one keyboard-first app. Swipework turns a topic into a finished carousel post, written and designed. Both are free to start.</p>
         <div class="door-actions">
-          <a href="#products" class="btn-door">See the products</a>
-          <a href="https://lumashot.shorolrahman.com/download" class="more" download>Download Lumashot <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></a>
+          <a href="#products" class="btn-door">See the products →</a>
+          <a href="https://lumashot.shorolrahman.com/download" class="door-link" download>Download Lumashot</a>
         </div>
       </article>
     </div>
   </section>
 
   <section id="about" class="section">
-    <h2 class="section-head reveal">About. <span>Payments infrastructure by day, my own products the rest of the time.</span></h2>
+    <div class="section-head reveal">
+      <span class="section-num">01</span>
+      <h2>About</h2>
+      <div class="section-rule"></div>
+    </div>
     <div class="about-grid">
       <div class="about-copy reveal">
         <p>Most of my seven-plus years as an engineer have gone into software that moves money. It's the kind of code that isn't allowed to fail quietly at 2am, and it leaves you with a particular sort of paranoia.</p>
@@ -152,16 +142,21 @@
         <p>Shipping to strangers changes what you're willing to ship. Nobody reads the docs, nobody forgives a crash, and a confusing screen means they quietly leave. I stopped being impressed by things that work in a demo and started asking what happens on the worst day.</p>
         <p>So the failure modes get found on my products first, not on yours. It's the one credential I can't fake.</p>
       </div>
-      <img class="about-photo reveal" src="assets/about.webp" alt="Shorol Rahman sitting on a sofa in a green jacket" width="1040" height="760" loading="lazy">
       <blockquote class="moat-card reveal">
+        <div class="moat-eyebrow">The moat</div>
         <p class="moat-quote">Plenty of engineers can build a demo. I take my own products from idea to download page, then support the people who use them.</p>
-        <p class="moat-sub">Both have to work on the worst day.</p>
+        <p class="moat-sub">Payments infrastructure by day, my own products the rest of the time. Both have to work on the worst day.</p>
       </blockquote>
     </div>
   </section>
 
   <section id="products" class="section">
-    <h2 class="section-head reveal">Products. <span>Designed, built and supported by me.</span></h2>
+    <div class="section-head reveal">
+      <span class="section-num">02</span>
+      <h2>Products</h2>
+      <div class="section-rule"></div>
+    </div>
+    <p class="ventures-intro reveal">Designed, built and supported by me.</p>
     <div class="products">
       <article class="product-row reveal">
         <div class="product-info">
@@ -180,7 +175,7 @@
           </dl>
           <div class="product-actions">
             <a href="https://lumashot.shorolrahman.com/download" class="product-btn" download>Download for Mac</a>
-            <a href="https://lumashot.shorolrahman.com/" class="more" aria-label="Learn more about Lumashot">Learn more <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></a>
+            <a href="https://lumashot.shorolrahman.com/" class="product-more" aria-label="Learn more about Lumashot">Learn more <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></a>
           </div>
         </div>
         <a href="https://lumashot.shorolrahman.com/" class="product-stage stage-lumashot" tabindex="-1" aria-hidden="true">
@@ -214,7 +209,7 @@
           </dl>
           <div class="product-actions">
             <a href="https://www.swipeworkai.com/app" class="product-btn" target="_blank" rel="noopener">Start free</a>
-            <a href="https://www.swipeworkai.com/" class="more" aria-label="Learn more about Swipework" target="_blank" rel="noopener">Learn more <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></a>
+            <a href="https://www.swipeworkai.com/" class="product-more" aria-label="Learn more about Swipework" target="_blank" rel="noopener">Learn more <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></a>
           </div>
         </div>
         <a href="https://www.swipeworkai.com/" class="product-stage stage-swipework" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener">
@@ -230,44 +225,60 @@
   </section>
 
   <section id="work" class="section">
-    <h2 class="section-head reveal">Work. <span>AI for product companies, and a day job in payments.</span></h2>
-    <div class="tiles">
-      <a href="https://alphacenturiai.com" class="tile tile-art tile-link reveal" target="_blank" rel="noopener">
-        <p class="eyebrow">Client work</p>
-        <h3>Alpha Centuri AI</h3>
-        <p>Where product companies hire me. Builds AI-native software for clients across the US, UK, and Europe — architecture, cost, and failure modes agreed before a line gets written.</p>
-        <span class="more">alphacenturiai.com <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></span>
-        <img class="tile-icon" src="assets/3d/globe.webp" alt="" width="317" height="320" loading="lazy">
-      </a>
-      <article class="tile tile-art reveal">
-        <p class="eyebrow">Day job</p>
-        <h3>CHEQ</h3>
-        <p>Senior Software Engineer, Retail 360 platform. 7+ years in software engineering, most of it on payments and POS.</p>
-        <img class="tile-icon" src="assets/3d/terminal.webp" alt="" width="296" height="560" loading="lazy">
-      </article>
+    <div class="section-head reveal">
+      <span class="section-num">03</span>
+      <h2>Work</h2>
+      <div class="section-rule"></div>
     </div>
-    <p class="portfolio-row reveal">Also in the portfolio, two retail businesses in Bangladesh: <a href="https://abirash.com" target="_blank" rel="noopener">Abirash</a>, a sneaker brand, and <a href="https://www.xeyla.xyz/" target="_blank" rel="noopener">XEYLA</a>, a Pakistani dress brand.</p>
+    <a href="https://alphacenturiai.com" class="venture-card venture-lead venture-wide hover-green reveal" target="_blank" rel="noopener">
+      <div class="venture-top">
+        <span class="venture-badge badge-green">Client work</span>
+        <span class="venture-meta">US · UK · Europe</span>
+      </div>
+      <h3>Alpha Centuri AI</h3>
+      <div class="venture-role role-green">AI-native software company</div>
+      <p>Where product companies hire me. Builds AI-native software for clients across the US, UK, and Europe — architecture, cost, and failure modes agreed before a line gets written.</p>
+      <span class="venture-url">alphacenturiai.com →</span>
+    </a>
+    <div class="dayjob-bar reveal">
+      <div class="dayjob-left">
+        <span class="dayjob-eyebrow">Day job</span>
+        <strong>CHEQ</strong>
+        <span class="dayjob-role">Senior Software Engineer, Retail 360 platform</span>
+      </div>
+      <span class="dayjob-right">7+ years · payments &amp; POS</span>
+    </div>
+    <div class="portfolio-row reveal">
+      <span class="dayjob-eyebrow">Also in the portfolio</span>
+      <a href="https://abirash.com" class="portfolio-item" target="_blank" rel="noopener"><strong>Abirash</strong> sneaker brand</a>
+      <a href="https://www.xeyla.xyz/" class="portfolio-item" target="_blank" rel="noopener"><strong>XEYLA</strong> Pakistani dress brand</a>
+      <span class="portfolio-note">Retail businesses in Bangladesh</span>
+    </div>
   </section>
 
   <section id="thinking" class="section">
-    <h2 class="section-head reveal">How I think. <span>Three things I'd tell you before we start.</span></h2>
+    <div class="section-head reveal">
+      <span class="section-num">04</span>
+      <h2>How I Think</h2>
+      <div class="section-rule"></div>
+    </div>
     <div class="beliefs">
-      <article class="belief-card reveal">
-        <img class="belief-icon" src="assets/3d/coins.webp" alt="" width="288" height="179" loading="lazy">
+      <article class="belief-card hover-green reveal">
+        <div class="belief-num stroke-green">01</div>
         <div>
           <h3>AI doesn't have a technology problem. It has a business problem.</h3>
           <p>Most AI projects fail because nobody defined the expensive pain first. Demos are cheap; outcomes are the product.</p>
         </div>
       </article>
-      <article class="belief-card reveal">
-        <img class="belief-icon" src="assets/3d/clock.webp" alt="" width="228" height="288" loading="lazy">
+      <article class="belief-card hover-rose reveal">
+        <div class="belief-num stroke-rose">02</div>
         <div>
           <h3>A demo proves it can work once. Production proves it works on your worst day.</h3>
           <p>The interesting engineering is all in the failure modes — rate limits, bad inputs, the model being confidently wrong at 2am. That's the part nobody demos.</p>
         </div>
       </article>
-      <article class="belief-card reveal">
-        <img class="belief-icon" src="assets/3d/laptop.webp" alt="" width="320" height="283" loading="lazy">
+      <article class="belief-card hover-green reveal">
+        <div class="belief-num stroke-green">03</div>
         <div>
           <h3>Engineers should own something.</h3>
           <p>Shipping your own product, answering its support emails, watching someone get stuck on a screen you designed — it makes you a dramatically better engineer, and a much harder person to sell a bad architecture to.</p>
@@ -277,50 +288,58 @@
   </section>
 
   <section id="proof" class="section">
-    <h2 class="section-head reveal">Proof. <span>What I've done, not what I plan to do.</span></h2>
+    <div class="section-head reveal">
+      <span class="section-num">05</span>
+      <h2>Receipts</h2>
+      <div class="section-rule"></div>
+    </div>
     <div class="proof-grid">
       <div class="proof-card reveal">
-        <img class="proof-icon" src="assets/3d/keycap.webp" alt="" width="200" height="181" loading="lazy">
+        <span class="check" aria-hidden="true">✓</span>
         <div>
           <div class="proof-title">7+ years software engineering</div>
-          <div class="proof-body">Senior Software Engineer at CHEQ, on the Retail 360 platform.</div>
+          <div class="proof-body">Senior Software Engineer at CHEQ by Retail 360 platform.</div>
         </div>
       </div>
       <div class="proof-card reveal">
-        <img class="proof-icon" src="assets/3d/card.webp" alt="" width="200" height="166" loading="lazy">
+        <span class="check" aria-hidden="true">✓</span>
         <div>
           <div class="proof-title">Deep payments &amp; POS integration</div>
           <div class="proof-body">Terminals, auth and preauth lifecycles, tokenization, refund flows. Most AI people have never touched money infrastructure.</div>
         </div>
       </div>
       <div class="proof-card reveal">
-        <img class="proof-icon" src="assets/3d/parcel.webp" alt="" width="199" height="200" loading="lazy">
+        <span class="check" aria-hidden="true">✓</span>
         <div>
           <div class="proof-title">Two products shipped solo</div>
           <div class="proof-body">Lumashot, a native Mac app, and Swipework, an AI web app. Designed, built, launched and supported by me.</div>
         </div>
       </div>
       <div class="proof-card reveal">
-        <img class="proof-icon" src="assets/3d/chip.webp" alt="" width="200" height="153" loading="lazy">
+        <span class="check" aria-hidden="true">✓</span>
         <div>
           <div class="proof-title">Ships AI systems hands-on</div>
           <div class="proof-body">Built into my own products first, then into client products — not narrated from the sidelines.</div>
         </div>
       </div>
       <div class="proof-card reveal">
-        <img class="proof-icon" src="assets/3d/bag.webp" alt="" width="152" height="200" loading="lazy">
+        <span class="check" aria-hidden="true">✓</span>
         <div>
           <div class="proof-title">Built a retail inventory &amp; sales app solo</div>
           <div class="proof-body">Stock, sales and reporting in one app that staff use every day — shipped with Cursor while it was still in beta.</div>
         </div>
       </div>
       <div class="proof-card reveal">
-        <img class="proof-icon" src="assets/3d/globe.webp" alt="" width="317" height="320" loading="lazy">
+        <span class="check" aria-hidden="true">✓</span>
         <div>
           <div class="proof-title">Delivers AI-native software internationally</div>
           <div class="proof-body">Through Alpha Centuri AI — clients across the US, UK, and Europe, where the product engagements land.</div>
         </div>
       </div>
+    </div>
+    <div class="numbers-note reveal">
+      <span class="numbers-eyebrow">Numbers</span>
+      <p>Usage and growth numbers from Lumashot and Swipework land here as they come in. I don't publish a stat I can't back up.</p>
     </div>
     <div class="cta-band reveal">
       <div class="cta-band-copy">
@@ -331,52 +350,40 @@
     </div>
   </section>
 
-  <!-- Shows the newest guide only. The full list is in guides/index.html -->
-  <section id="guides" class="section">
-    <h2 class="section-head reveal">Guides. <span>Free things I make for you to read and use.</span></h2>
-    <article class="product-row reveal">
-      <div class="product-info">
-        <div class="product-name">
-          <div>
-            <h3>Stay Needed</h3>
-            <span>Field guide and PDF</span>
-          </div>
-        </div>
-        <p class="product-line">A ten-stage plan for keeping your job useful beside AI.</p>
-        <dl class="product-facts">
-          <div><dt>Inside</dt><dd>48 checkpoints and advice for 15 kinds of job</dd></div>
-          <div><dt>PDF</dt><dd>12 pages of notes, with worksheets to print</dd></div>
-          <div><dt>Price</dt><dd>Free. Follow me on X to open it</dd></div>
-        </dl>
-        <div class="product-actions">
-          <a href="/guides/stay-needed" class="product-btn">Open the guide</a>
-          <a href="/guides" class="more">All guides <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></a>
+  <section class="section">
+    <div class="section-head reveal">
+      <span class="section-num">06</span>
+      <h2>On YouTube</h2>
+      <div class="section-rule"></div>
+    </div>
+    <a href="https://www.youtube.com/@shorolrahman" class="yt-card reveal" target="_blank" rel="noopener">
+      <div class="yt-left">
+        <span class="yt-icon" aria-hidden="true">▶</span>
+        <div>
+          <h3>@shorolrahman</h3>
+        <p>How I build software and business with AI, plus agentic and AI-engineering breakdowns from the builds themselves.</p>
         </div>
       </div>
-      <a href="/guides/stay-needed" class="product-stage stage-guide" style="--stage: #f0e2d6; --stage-dark: #2a1d16" tabindex="-1" aria-hidden="true">
-        <img src="/guides/stay-needed/card.webp" alt="" width="1379" height="1109" loading="lazy">
-      </a>
-    </article>
+      <span class="yt-link">Watch on YouTube →</span>
+    </a>
   </section>
 
-  <section id="public" class="section">
-    <h2 class="section-head reveal">In public. <span>The builds, the results and what they cost.</span></h2>
-    <div class="tiles">
-      <a href="https://www.youtube.com/@shorolrahman" class="tile tile-link reveal" target="_blank" rel="noopener">
-        <img class="tile-top" src="assets/3d/play.webp" alt="" width="288" height="230" loading="lazy">
-        <h3>@shorolrahman on YouTube</h3>
-        <p>How I build software and business with AI, plus agentic and AI-engineering breakdowns from the builds themselves.</p>
-        <span class="more">Watch on YouTube <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></span>
-      </a>
-      <article class="tile reveal">
-        <img class="tile-top" src="assets/3d/flask.webp" alt="" width="171" height="288" loading="lazy">
-        <h3>Every AI experiment, documented</h3>
+  <section class="section">
+    <div class="section-head reveal">
+      <span class="section-num">07</span>
+      <h2>The Builds</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="builds-card reveal">
+      <div class="builds-copy">
+        <h3>Every AI experiment, documented in public.</h3>
         <p>The plan is 40+ AI builds, each written up the same way: the setup, the result, and what it cost — including the ones that failed. Most run through my own products first, because that's where I can publish real numbers without a client's permission.</p>
-        <div class="tile-links">
-          <a href="https://www.facebook.com/share/1DXiFiYFRj/" class="more" target="_blank" rel="noopener">Follow on Facebook <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></a>
-          <a href="https://www.instagram.com/shoroluniverse" class="more" target="_blank" rel="noopener">Follow on Instagram <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></a>
+        <div class="builds-actions">
+          <a href="https://www.facebook.com/share/1DXiFiYFRj/" class="btn-outline" target="_blank" rel="noopener">Follow on Facebook</a>
+          <a href="https://www.instagram.com/shoroluniverse" class="btn-outline" target="_blank" rel="noopener">Follow on Instagram</a>
         </div>
-      </article>
+      </div>
+      <div class="builds-num" aria-hidden="true">40+</div>
     </div>
   </section>
 
@@ -386,13 +393,13 @@
         <h2>Tell me what has to ship.</h2>
         <p class="contact-lead">One message. I'll come back with an approach and the failure modes I'd worry about — or tell you straight that I'm not the right person.</p>
         <ul class="trust-list">
-          <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8"/></svg> Free, and there's no deck at the end of it</li>
-          <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8"/></svg> I reply within 24 hours, personally</li>
-          <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8"/></svg> Your details go to me — never resold, never listed</li>
+          <li><span class="check" aria-hidden="true">✓</span> Free, and there's no deck at the end of it</li>
+          <li><span class="check" aria-hidden="true">✓</span> I reply within 24 hours, personally</li>
+          <li><span class="check" aria-hidden="true">✓</span> Your details go to me — never resold, never listed</li>
         </ul>
         <div class="contact-alt">
           <span>Rather just talk?</span>
-          <a href="https://www.linkedin.com/in/shorol" target="_blank" rel="noopener" class="more">Message me on LinkedIn <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></a>
+          <a href="https://www.linkedin.com/in/shorol" target="_blank" rel="noopener">Message me on LinkedIn →</a>
         </div>
       </div>
 
@@ -432,7 +439,7 @@
             What are you trying to ship?
             <span class="field-optional">the more specific, the better the answer</span>
           </label>
-          <textarea class="input" id="lf-message" name="message" rows="4" placeholder="We want to auto-tag support tickets and route them. The prototype looked great, but it falls apart on our real ticket volume and nobody trusts the output yet." required></textarea>
+          <textarea class="input" id="lf-message" name="message" rows="4" placeholder="We want to auto-tag support tickets and route them. We tried GPT-4 in a prototype but it falls apart on our real ticket volume and nobody trusts the output yet." required></textarea>
           <p class="field-error" data-error-for="lf-message" hidden></p>
         </div>
 
@@ -459,7 +466,7 @@
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-copy">© 2026 Shorol Rahman · Dhaka, Bangladesh</div>
+    <div class="footer-copy">© 2026 Shafiur Rahman Shorol · Dhaka, Bangladesh</div>
     <div class="footer-links">
       <a href="https://www.facebook.com/share/1DXiFiYFRj/" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.instagram.com/shoroluniverse" target="_blank" rel="noopener">Instagram</a>

@@ -28,6 +28,8 @@
   // real cursor, and only when the visitor hasn't asked for less movement.
   const richMotion = finePointer && !reduceMotion;
 
+  const clamp = (n, limit) => Math.max(-limit, Math.min(limit, n));
+
   // Coalesce pointer work into one frame — pointermove fires far faster than we paint
   const onFrame = fn => {
     let queued = false;
@@ -39,6 +41,25 @@
       requestAnimationFrame(() => { queued = false; fn(last); });
     };
   };
+
+  // Scroll progress bar under the sticky header.
+  // Modern browsers drive this off a native scroll timeline in CSS, off the main
+  // thread — this listener is only the fallback for the ones that can't.
+  const progress = document.querySelector('.progress-bar');
+  const hasScrollTimeline = window.CSS && CSS.supports && CSS.supports('animation-timeline', 'scroll()');
+  if (progress && !hasScrollTimeline) {
+    let ticking = false;
+    const update = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? doc.scrollTop / max : 0) + ')';
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
 
   // Reveal-on-scroll (replaces the design's animation-timeline: view()).
   // Siblings cascade rather than landing as one slab — the delay is capped so a long
@@ -78,6 +99,15 @@
     });
   }
 
+  // Mouse-follow background glow
+  if (!reduceMotion) {
+    window.addEventListener('pointermove', onFrame(e => {
+      const r = document.documentElement.style;
+      r.setProperty('--mx', (e.clientX / window.innerWidth * 100).toFixed(2) + '%');
+      r.setProperty('--my', (e.clientY / window.innerHeight * 100).toFixed(2) + '%');
+    }), { passive: true });
+  }
+
   /* ------------------------------------------------------------------
      Hero headline — per-word mask reveal.
 
@@ -111,8 +141,9 @@
           }
           node.replaceChild(frag, child);
         } else if (child.nodeType === Node.ELEMENT_NODE) {
-          if (child.classList.contains('accent-text')) {
-            // Move the coloured word in whole, full stop included
+          if (child.classList.contains('gradient-text')) {
+            // Move the gradient span in whole. Splitting it would give each word its
+            // own background box and background-clip:text would banding the fill.
             const word = wrapWord();
             node.insertBefore(word, child);
             word.firstChild.appendChild(child);
@@ -130,6 +161,75 @@
     // can't get stranded invisible if a frame callback never arrives.
     heroTitle.classList.add('split');
   }
+
+  /* ------------------------------------------------------------------
+     Magnetic pressables — the button leans toward the cursor, then springs back.
+     ------------------------------------------------------------------ */
+  const pressables = document.querySelectorAll('.btn-primary, .btn-ghost, .btn-door, .btn-outline, .nav-cta');
+  pressables.forEach(el => {
+    el.classList.add('magnetic');
+    if (!richMotion) return;
+
+    const track = onFrame(e => {
+      const r = el.getBoundingClientRect();
+      if (!r.width) return;
+      el.style.setProperty('--mag-x', clamp((e.clientX - (r.left + r.width / 2)) * 0.26, 8).toFixed(1) + 'px');
+      el.style.setProperty('--mag-y', clamp((e.clientY - (r.top + r.height / 2)) * 0.26, 8).toFixed(1) + 'px');
+      el.style.setProperty('--sx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      el.style.setProperty('--sy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+
+    el.addEventListener('pointerenter', () => el.classList.add('is-pulling'));
+    el.addEventListener('pointermove', track, { passive: true });
+    el.addEventListener('pointerleave', () => {
+      // Drop the instant tracking first so the spring, not the tracker, does the return
+      el.classList.remove('is-pulling');
+      el.style.setProperty('--mag-x', '0px');
+      el.style.setProperty('--mag-y', '0px');
+    });
+  });
+
+  // One sheen sweep across the hero CTA, three times, then it leaves you alone
+  const heroCta = document.querySelector('.hero-actions .btn-primary');
+  if (heroCta && !reduceMotion) heroCta.classList.add('sheen');
+
+  /* ------------------------------------------------------------------
+     Cards — cursor spotlight, and a shallow tilt on the two biggest ones.
+     ------------------------------------------------------------------ */
+  const SPOTLIGHT = '.door-card, .venture-card, .belief-card, .proof-card, .yt-card, .builds-card, .moat-card, .cta-band, .numbers-note, .dayjob-bar';
+  document.querySelectorAll(SPOTLIGHT).forEach(el => {
+    el.classList.add('spotlight');
+    if (!richMotion) return;
+
+    const tilts = el.matches('.door-card, .venture-card');
+    if (tilts) el.classList.add('tilt');
+
+    const track = onFrame(e => {
+      const r = el.getBoundingClientRect();
+      if (!r.width) return;
+      const nx = (e.clientX - r.left) / r.width;
+      const ny = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--sx', (nx * 100).toFixed(1) + '%');
+      el.style.setProperty('--sy', (ny * 100).toFixed(1) + '%');
+      if (tilts) {
+        el.style.setProperty('--ry', ((nx - 0.5) * 10).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', ((0.5 - ny) * 10).toFixed(2) + 'deg');
+      }
+    });
+
+    el.addEventListener('pointermove', track, { passive: true });
+    if (tilts) {
+      el.addEventListener('pointerenter', () => el.classList.add('is-tilting'));
+      el.addEventListener('pointerleave', () => {
+        el.classList.remove('is-tilting');
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+      });
+    }
+  });
+
+  document.querySelectorAll('.door-link, .yt-link, .venture-url, .footer-links a, .contact-alt a')
+    .forEach(el => el.classList.add('sweep'));
 
   /* ------------------------------------------------------------------
      Nav — a pill that slides to whichever section you're reading.
@@ -152,9 +252,8 @@
       navEl.style.setProperty('--ni-w', link.offsetWidth + 'px');
     };
 
-    // On other pages the menu leads back to the homepage, so there is nothing here to track
     const sections = navLinks
-      .map(link => ({ link, el: link.pathname === location.pathname && link.hash ? document.querySelector(link.hash) : null }))
+      .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
       .filter(pair => pair.el);
 
     const visible = new Set();
@@ -174,7 +273,37 @@
   }
 
   /* ------------------------------------------------------------------
-     Portrait — the 3D objects travel further than the photo, so it reads as depth.
+     "40+" counts up the first time it's seen.
+     ------------------------------------------------------------------ */
+  const buildsNum = document.querySelector('.builds-num');
+  if (buildsNum && !reduceMotion && 'IntersectionObserver' in window) {
+    const target = parseInt(buildsNum.textContent, 10);
+    if (Number.isFinite(target)) {
+      const suffix = buildsNum.textContent.replace(/[\d\s]/g, '');
+      const counter = document.createElement('span');
+      counter.className = 'count';
+      counter.textContent = '0';
+      buildsNum.textContent = '';
+      buildsNum.append(counter, suffix);
+
+      const io = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        const start = performance.now();
+        const tick = now => {
+          const t = Math.min((now - start) / 1100, 1);
+          // ease-out: the number races ahead, then settles on the final value
+          counter.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, { threshold: 0.6 });
+      io.observe(buildsNum);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Portrait — the glow travels further than the photo, so it reads as depth.
      ------------------------------------------------------------------ */
   const heroVisual = document.querySelector('.hero-visual');
   if (heroVisual && richMotion) {
@@ -200,7 +329,7 @@
     const sync = () => {
       const dark = root.dataset.theme === 'dark';
       themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-      if (themeMeta) themeMeta.content = dark ? '#000000' : '#f5f5f7';
+      if (themeMeta) themeMeta.content = dark ? '#070b12' : '#f7f7f5';
     };
     sync();
     themeToggle.addEventListener('click', () => {
