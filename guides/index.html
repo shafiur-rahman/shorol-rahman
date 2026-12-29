@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guides — Shorol Rahman</title>
-<meta name="description" content="Free guides and PDFs by Shorol Rahman, an AI engineer. Made to be used at work, not only read.">
-<meta property="og:title" content="Guides by Shorol Rahman">
-<meta property="og:description" content="Free guides and PDFs by Shorol Rahman, an AI engineer. Made to be used at work, not only read.">
+<title>Guides — Shafiur Rahman Shorol</title>
+<meta name="description" content="Free guides and PDFs by Shafiur Rahman Shorol, an AI engineer. Made to be used at work, not only read.">
+<meta property="og:title" content="Guides by Shafiur Rahman Shorol">
+<meta property="og:description" content="Free guides and PDFs by Shafiur Rahman Shorol, an AI engineer. Made to be used at work, not only read.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shorolrahman.com/guides">
 <meta property="og:image" content="https://shorolrahman.com/guides/stay-needed/og.jpg">
@@ -15,22 +15,33 @@
 <meta property="og:image:alt" content="The Stay Needed field guide, a cream and orange book with an engraved tortoise on the cover.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://shorolrahman.com/guides">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%23facc15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' font-weight='700' text-anchor='middle' fill='%2305080e'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#f5f5f7">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f7f7f5">
 <script>
   /* Light by default; a visitor who picked dark keeps it. Runs before paint so there is no flash. */
   try {
     if (localStorage.getItem('theme') === 'dark') {
       document.documentElement.dataset.theme = 'dark';
-      document.querySelector('meta[name="theme-color"]').content = '#000000';
+      document.querySelector('meta[name="theme-color"]').content = '#070b12';
     }
   } catch (e) {}
 </script>
 <link rel="stylesheet" href="/styles.css">
+<style>
+  /* Only what this page adds to the shared styles */
+  .guides { padding-top: 64px; min-height: calc(100vh - 170px); }
+  .guides h1 { margin: 0; font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 700; }
+  .guides .intro { margin: 12px 0 32px; font-size: 18px; color: var(--dim); }
+  .guides .follow { margin: 28px 0 0; color: var(--dim); }
+  .guides .follow a { font-weight: 600; }
+  .stage-guide { align-items: center; background: #f0e2d6; }
+  :root[data-theme="dark"] .stage-guide { background: #2a1d16; }
+  .stage-guide img { display: block; width: 100%; max-width: 560px; height: auto; }
+  .nav-link[aria-current] { color: var(--txt); }
+</style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -41,9 +52,15 @@
 </head>
 <body>
 
+<div class="bg-glow" aria-hidden="true"></div>
+
 <header class="site-header">
+  <div class="progress-bar" aria-hidden="true"></div>
   <div class="header-inner">
-    <a href="/" class="logo">Shorol Rahman</a>
+    <a href="/" class="logo">
+      <span class="logo-mark">S</span>
+      <span>Shafiur Rahman Shorol</span>
+    </a>
     <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
     </button>
@@ -51,7 +68,7 @@
       <a href="/#about" class="nav-link">About</a>
       <a href="/#products" class="nav-link">Products</a>
       <a href="/#work" class="nav-link">Work</a>
-      <a href="/#thinking" class="nav-link">How I think</a>
+      <a href="/#thinking" class="nav-link">How I Think</a>
       <a href="/#proof" class="nav-link">Proof</a>
       <a href="/guides" class="nav-link" aria-current="page">Guides</a>
       <a href="/#contact" class="nav-cta">Scope a build</a>
@@ -64,15 +81,16 @@
 </header>
 
 <main>
-  <section class="section guides-page">
-    <h1 class="section-head">Guides. <span>Free things I make for you to read and use.</span></h1>
+  <section class="section guides">
+    <h1>Guides</h1>
+    <p class="intro">Free things I make for you to read and use.</p>
     <!-- Newest first. To add one, copy a whole <article> to the top. The steps are in tools/README.md -->
     <div class="products">
       <article class="product-row">
         <div class="product-info">
           <div class="product-name">
             <div>
-              <h2>Stay Needed</h2>
+              <h3>Stay Needed</h3>
               <span>Field guide and PDF</span>
             </div>
           </div>
@@ -86,18 +104,18 @@
             <a href="/guides/stay-needed" class="product-btn">Open the guide</a>
           </div>
         </div>
-        <a href="/guides/stay-needed" class="product-stage stage-guide" style="--stage: #f0e2d6; --stage-dark: #2a1d16" tabindex="-1" aria-hidden="true">
+        <a href="/guides/stay-needed" class="product-stage stage-guide" tabindex="-1" aria-hidden="true">
           <img src="/guides/stay-needed/card.webp" alt="" width="1379" height="1109">
         </a>
       </article>
     </div>
-    <p class="portfolio-row">I share new guides on X first. <a href="https://x.com/shorolRahman" target="_blank" rel="noopener">Follow @shorolRahman</a></p>
+    <p class="follow">I share new guides on X first. <a href="https://x.com/shorolRahman" target="_blank" rel="noopener">Follow @shorolRahman</a></p>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-copy">© 2026 Shorol Rahman · Dhaka, Bangladesh</div>
+    <div class="footer-copy">© 2026 Shafiur Rahman Shorol · Dhaka, Bangladesh</div>
     <div class="footer-links">
       <a href="https://www.facebook.com/share/1DXiFiYFRj/" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.instagram.com/shoroluniverse" target="_blank" rel="noopener">Instagram</a>

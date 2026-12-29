@@ -2030,6 +2030,11 @@ textarea.input { resize: vertical; min-height: 108px; }
 @media (min-width: 600px) and (max-width: 875px) {
 }
 
+/* Room for the Guides link, so the menu stays on one line here */
+@media (min-width: 876px) and (max-width: 960px) {
+  .nav-link { padding: 8px 7px; }
+}
+
 @media (min-width: 674px) and (max-width: 991px) {
   .proof-grid > :last-child { grid-column: 1 / -1; }
 }

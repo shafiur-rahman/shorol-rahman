@@ -253,7 +253,7 @@
     };
 
     const sections = navLinks
-      .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
+      .map(link => ({ link, el: link.pathname === location.pathname && link.hash ? document.querySelector(link.hash) : null }))
       .filter(pair => pair.el);
 
     const visible = new Set();
