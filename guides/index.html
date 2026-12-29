@@ -41,6 +41,19 @@
   :root[data-theme="dark"] .stage-guide { background: #221e15; }
   .stage-guide img { display: block; width: 100%; max-width: 560px; height: auto; }
   .nav-link[aria-current] { color: var(--txt); }
+  .guides h2 { margin: 56px 0 0; font-family: var(--font-display); font-size: clamp(24px, 3vw, 30px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+  .guides h2 + .intro { margin: 8px 0 20px; font-size: 16px; }
+  .links { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; }
+  :root[data-theme="dark"] .links { background: #0f1621; }
+  .links li + li { border-top: 1px solid var(--line); }
+  .links a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr) 8px; gap: 8px 36px; align-items: center; padding: 26px 36px; color: var(--txt); }
+  .links b { display: block; font-family: var(--font-display); font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+  .links small { display: block; margin-top: 4px; font-size: 15px; color: var(--dim); }
+  .links span { font-size: 16px; line-height: 1.5; color: var(--dim); text-wrap: pretty; }
+  .links svg { width: 8px; height: 14px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-ui) var(--ease-out); }
+  .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 18px; }
+  @media (hover: hover) and (pointer: fine) { .links a:hover b { color: var(--accent); } .links a:hover svg { transform: translateX(3px); } }
+  @media (max-width: 780px) { .links a { grid-template-columns: minmax(0, 1fr) 8px; padding: 22px 24px; } .links span { grid-row: 2; } .links svg { grid-area: 1 / 2 / 3 / 3; } }
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -109,6 +122,17 @@
         </a>
       </article>
     </div>
+
+    <h2>Guides by other people</h2>
+    <p class="intro">Free guides I did not make. Each one opens on its own site.</p>
+    <!-- Newest first. To add a link, copy one <li> to the top and change the address, title, author, site and sentence. -->
+    <ul class="links">
+      <li><a href="https://aiplaybook.digital/" target="_blank" rel="noopener">
+        <div><b>Make Money With AI in 2027</b><small>By @zettelkastten · aiplaybook.digital</small></div>
+        <span>12 ways to earn with AI. Each one covers the pay, the traps and a prompt to start with. Seven of them are crypto, where you can lose money.</span>
+        <svg viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg>
+      </a></li>
+    </ul>
     <p class="follow">I share new guides on X first. <a href="https://x.com/shorolRahman" target="_blank" rel="noopener">Follow @shorolRahman</a></p>
   </section>
 </main>
